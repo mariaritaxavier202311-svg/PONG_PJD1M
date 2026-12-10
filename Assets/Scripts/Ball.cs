@@ -1,5 +1,7 @@
-using System.Collections;
 using UnityEngine;
+using Random = UnityEngine.Random;
+using Vector2 = UnityEngine.Vector2;
+using System.Collections;
 
 public class Ball : MonoBehaviour
 {
@@ -33,15 +35,15 @@ public class Ball : MonoBehaviour
     {
         Vector2 direction = Vector2.zero;
 
-        if(Random.value <= 0.5f)
+        if (Random.value <= 0.5f)
         {
-            direction = Vector2.right;
+            direction = Vector2.left;
 
         }
 
         else
         {
-            direction = Vector2.left;
+            direction = Vector2.right;
         }
 
         direction.y = Random.Range(-0.5f, 0.5f);
@@ -70,10 +72,7 @@ public class Ball : MonoBehaviour
         sr.enabled = false;
         yield return new WaitForSeconds(0.5f);
         sr.enabled = true;
-        yield return new WaitForSeconds(0.5f);
-        sr.enabled = false;
-        yield return new WaitForSeconds(0.5f);
-        sr.enabled = true;
+   
 
         Launch();
     }
