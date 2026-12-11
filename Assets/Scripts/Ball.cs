@@ -2,6 +2,7 @@ using UnityEngine;
 using Random = UnityEngine.Random;
 using Vector2 = UnityEngine.Vector2;
 using System.Collections;
+using Unity.VisualScripting;
 
 public class Ball : MonoBehaviour
 {
@@ -72,8 +73,23 @@ public class Ball : MonoBehaviour
         sr.enabled = false;
         yield return new WaitForSeconds(0.5f);
         sr.enabled = true;
-   
+
 
         Launch();
     }
+
+    private void OnCollisionEnter2D(Collision2D collision)
+    {
+        Paddle paddle = collision.colider.GetComponent<Paddle>();
+        if (paddle)
+        {
+            GameManager.instance.screenshake.StatShake(0.1f, 0.05f);
+        }
+        if (wall)
+        {
+            GameManager.instance.screenshake.StatShake(0.033f, 0.033f);
+        }
+    }
+    
+
 }

@@ -8,14 +8,17 @@ public class Wall : MonoBehaviour
     {
         if(other.gameObject.tag == "Ball")
         {
-            if(CompareTag("AiWall"))
+
+            if (CompareTag("AiWall"))
             {
                 gameManager.PlayerAddPoint();
+                
             }
 
             if (CompareTag("PlayerWall"))
             {
                 gameManager.AIAddPoint();
+                
             }
 
             other.gameObject.GetComponent<Ball>().ResetBall();
